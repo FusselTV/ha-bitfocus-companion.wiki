@@ -1,10 +1,16 @@
 # Turn on Companion's REST API
 
-The Home Assistant integration needs two things Companion does not do on its own. It needs a build
-that has the REST API, which arrives in 5.1 and is only in beta builds so far. And it needs
-`EXPERIMENTAL_ENABLE_REST_API=1` in the environment before Companion starts.
+The Home Assistant integration talks to Companion over a REST API that arrives in Companion 5.1 and
+is off by default. Until 5.1 is released that means two steps: install a beta build, and set
+`EXPERIMENTAL_ENABLE_REST_API=1` before Companion starts.
 
-Find your platform below, then [check it worked](#check-it-worked).
+## Where beta builds come from
+
+| | |
+| --- | --- |
+| Docker | `ghcr.io/bitfocus/companion/companion`, no account needed |
+| Windows, macOS, Linux | [user.bitfocus.io/download](https://user.bitfocus.io/download). Bitfocus asks you to create a free account before downloading, and says they do not share your address |
+| Companion Pi | `sudo companion-update`, then pick a beta version from the list |
 
 ## Docker
 
@@ -48,8 +54,6 @@ sudo systemctl restart companion
 
 ## Windows
 
-Install a beta build from [bitfocus.io/companion](https://bitfocus.io/companion), then:
-
 ```powershell
 setx EXPERIMENTAL_ENABLE_REST_API 1
 ```
@@ -58,8 +62,6 @@ setx EXPERIMENTAL_ENABLE_REST_API 1
 it again.
 
 ## macOS
-
-Install a beta build from [bitfocus.io/companion](https://bitfocus.io/companion), then:
 
 ```bash
 launchctl setenv EXPERIMENTAL_ENABLE_REST_API 1
@@ -73,9 +75,6 @@ EXPERIMENTAL_ENABLE_REST_API=1 open -a Companion
 ```
 
 ## Linux
-
-Unpack a beta build from [bitfocus.io/companion](https://bitfocus.io/companion) and start it with
-the variable set:
 
 ```bash
 EXPERIMENTAL_ENABLE_REST_API=1 ./companion-launcher
@@ -91,3 +90,11 @@ curl http://COMPANION-HOST:8000/api/v2/openapi.json
 
 JSON means the API is on. A 404 or a page of HTML means it is not, so either the variable never
 reached Companion or the build is too old.
+
+If that works but Home Assistant still cannot connect, check the port. Companion's web interface is
+8000, and 16622 is the satellite port.
+
+---
+
+[Integration](https://github.com/FusselTV/ha-bitfocus-companion) ·
+[Report a problem](https://github.com/FusselTV/ha-bitfocus-companion/issues)
