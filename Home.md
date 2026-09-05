@@ -6,11 +6,13 @@ is off by default. Until 5.1 is released that means two steps: install a beta bu
 
 ## Where beta builds come from
 
-| | |
-| --- | --- |
-| Docker | `ghcr.io/bitfocus/companion/companion`, no account needed |
-| Windows, macOS, Linux | [user.bitfocus.io/download](https://user.bitfocus.io/download). Bitfocus asks you to create a free account before downloading, and says they do not share your address |
-| Companion Pi | `sudo companion-update`, then pick a beta version from the list |
+**Docker.** `ghcr.io/bitfocus/companion/companion`, no account needed.
+
+**Windows, macOS and Linux.** [user.bitfocus.io/download](https://user.bitfocus.io/download).
+Bitfocus asks you to create a free account before downloading, and says they do not share your
+address or send spam.
+
+**Companion Pi.** `sudo companion-update`, then pick a beta version from the list.
 
 ## Docker
 
@@ -32,8 +34,9 @@ services:
     ports: ["8000:8000", "16622:16622"]
 ```
 
-The `main` tag follows the branch. To pin one build, use a commit tag such as
-`5.1.0-9870-main-36224ad0d1`. All tags are on the
+`main` is the newest build of the branch, so it has the REST API and everything merged since. To
+pin one build instead, use a commit tag such as `5.1.0-9870-main-36224ad0d1`, which is the commit
+that added the surfaces API. All tags are on the
 [package page](https://github.com/bitfocus/companion/pkgs/container/companion%2Fcompanion).
 
 ## Companion Pi
